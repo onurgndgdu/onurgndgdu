@@ -80,6 +80,13 @@ Her site için kabul ölçütleri:
 - `lang="tr"`, başlık, açıklama ve `LocalBusiness` yapısal verisi var
 - Türkçe karakterler (ğ, ş, ı, İ) seçilen yazı tipinde düzgün görünüyor
 
+## Görseller
+
+- Taslak görselleri Canva ile üretilir (`generate-image`), tam çözünürlük için tek tasarıma full-bleed yerleştirilip `export-design` ile 1920x1080 JPG alınır. Canva medya kimlikleri: kapak `MAHeqdzwXfU`, bahçe `MAHeqREIGiA`, masa `MAHeqQvLqXA`, sahne `MAHeqRtvod0`. Tasarım: `DAHeqXoes2E`.
+- `public/gorsel/` içinde her görselin 1600x900 ve 1200x900 JPG'si ile WebP karşılıkları durur. Şablon `<picture>` ile WebP sunar, JPG'ye düşer.
+- Üretilen görseller temsilidir. Sayfada "Görseller temsilidir, salona ait değildir" uyarısı ve alt metinlerde "Temsili görsel" ibaresi kalmalı.
+- `public/yer-tutucu/` içindeki SVG'ler görselsiz sektörler için yedek.
+
 ## Kurallar
 
 - İşletme onay verene kadar logo, fotoğraf ve yorumlarını kullanma. Yer tutucu veya lisanslı stok görsel koy.

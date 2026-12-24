@@ -33,6 +33,7 @@ export interface Isletme {
   haritaUrl: string;
   haritaGomme?: string;
   renkler: { ana: string; zemin: string };
+  kapak?: Gorsel;
   salonlar: Salon[];
   paketler?: Paket[];
   galeri: Gorsel[];

@@ -27,6 +27,8 @@ const yapisalVeri = {
 };
 
 const salonTipi = (alan: string) => (alan === 'acik' ? 'Açık alan' : 'Kapalı alan');
+const webp = (src: string) => src.replace(/\.jpe?g$/i, '.webp');
+const webpKucuk = (src: string) => src.replace(/\.jpe?g$/i, '-800.webp');
 ---
 <!doctype html>
 <html lang="tr">
@@ -49,16 +51,44 @@ const salonTipi = (alan: string) => (alan === 'acik' ? 'Açık alan' : 'Kapalı 
       </div>
     )}
 
-    <header class="px-5 pt-10 pb-12 sm:pt-16 sm:pb-20 max-w-3xl mx-auto text-center">
-      <p class="uppercase tracking-widest text-xs text-stone-600">Lüleburgaz · Kırklareli</p>
-      <h1 class="mt-3 text-3xl sm:text-5xl font-bold text-[var(--renk-ana)] text-balance">{isletme.ad}</h1>
-      {isletme.tanitim && <p class="mt-4 text-base sm:text-lg text-stone-700 text-pretty">{isletme.tanitim}</p>}
-      <a
-        href="#tarih-sor"
-        class="mt-7 inline-block rounded-full bg-[var(--renk-ana)] px-7 py-3 text-white font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900"
-      >
-        Tarih sor
-      </a>
+    <header class="relative isolate overflow-hidden">
+      {isletme.kapak && (
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${webpKucuk(isletme.kapak.src)} 800w, ${webp(isletme.kapak.src)} 1600w`}
+            sizes="100vw"
+          />
+          <img
+            src={isletme.kapak.src}
+            alt={isletme.kapak.alt}
+            width="1600"
+            height="900"
+            fetchpriority="high"
+            decoding="async"
+            class="absolute inset-0 -z-10 h-full w-full object-cover"
+          />
+        </picture>
+      )}
+      <div class="absolute inset-0 -z-10 bg-stone-950/65"></div>
+      <div class="px-5 py-20 sm:py-32 max-w-3xl mx-auto text-center text-white">
+        <p class="uppercase tracking-[0.25em] text-xs text-white/80">Lüleburgaz · Kırklareli</p>
+        <h1 class="mt-4 text-4xl sm:text-6xl font-bold text-balance drop-shadow-sm">{isletme.ad}</h1>
+        {isletme.tanitim && <p class="mt-5 text-base sm:text-xl text-white/90 text-pretty">{isletme.tanitim}</p>}
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href="#tarih-sor"
+            class="rounded-full bg-[var(--renk-ana)] px-8 py-3.5 text-white font-semibold shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Tarih sor
+          </a>
+          {tel && (
+            <a href={`tel:${tel}`} class="rounded-full bg-white/95 px-8 py-3.5 text-stone-900 font-semibold">
+              Hemen ara
+            </a>
+          )}
+        </div>
+      </div>
     </header>
 
     <main>
@@ -81,19 +111,22 @@ const salonTipi = (alan: string) => (alan === 'acik' ? 'Açık alan' : 'Kapalı 
       <section aria-labelledby="galeri-baslik" class="px-5 py-10 max-w-3xl mx-auto">
         <h2 id="galeri-baslik" class="text-2xl font-bold text-[var(--renk-ana)]">Galeri</h2>
         {isletme.galeri.some((g) => g.yerTutucu) && (
-          <p class="mt-2 text-sm text-stone-600">Görseller yer tutucudur, işletme onayıyla değiştirilecektir.</p>
+          <p class="mt-2 text-sm text-stone-600">Görseller temsilidir, salona ait değildir; işletme onayıyla kendi fotoğraflarıyla değiştirilecektir.</p>
         )}
         <div class="mt-5 grid grid-cols-2 gap-3">
           {isletme.galeri.map((g) => (
-            <img
-              src={g.src}
-              alt={g.alt}
-              width="800"
-              height="600"
-              loading="lazy"
-              decoding="async"
-              class="w-full h-auto rounded-xl border border-stone-200 bg-stone-100"
-            />
+            <picture>
+              <source type="image/webp" srcset={webp(g.src)} />
+              <img
+                src={g.src}
+                alt={g.alt}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-[4/3] object-cover rounded-xl border border-stone-200 bg-stone-100"
+              />
+            </picture>
           ))}
         </div>
       </section>
@@ -183,7 +216,7 @@ const salonTipi = (alan: string) => (alan === 'acik' ? 'Açık alan' : 'Kapalı 
 
     <footer class="px-5 py-10 text-center text-sm text-stone-600">
       {isletme.taslak
-        ? 'Taslak tasarım, resmî site değildir. Görseller ve metinler örnektir.'
+        ? 'Taslak tasarım, resmî site değildir. Görseller temsilidir, metinler örnektir.'
         : `© ${new Date().getFullYear()} ${isletme.ad}`}
     </footer>
   </body>
