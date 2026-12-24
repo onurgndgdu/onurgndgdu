@@ -1,0 +1,25 @@
+{
+  "slug": "carmen-wedding-house",
+  "ad": "Carmen Wedding House",
+  "sektor": "dugun",
+  "taslak": true,
+  "tanitim": "Lüleburgaz Turgutbey'de düğün salonu. Tarih ve detaylar için arayın.",
+  "telefon": "0532 482 76 02",
+  "whatsapp": "",
+  "adres": "Turgutbey Caddesi, 39750 Turgutbey/Lüleburgaz/Kırklareli",
+  "haritaUrl": "https://www.google.com/maps?cid=11177125319600871246",
+  "renkler": { "ana": "#8C2F39", "zemin": "#FBF6F3" },
+  "salonlar": [],
+  "paketler": [],
+  "kapak": {
+    "src": "/gorsel/dugun-kapak.jpg",
+    "alt": "Temsili görsel: ışıklandırılmış düğün salonu",
+    "yerTutucu": true
+  },
+  "galeri": [
+    { "src": "/gorsel/dugun-bahce-kare.jpg", "alt": "Temsili görsel: ışıklandırılmış bahçe düzeni", "yerTutucu": true },
+    { "src": "/gorsel/dugun-masa-kare.jpg", "alt": "Temsili görsel: masa süslemesi", "yerTutucu": true },
+    { "src": "/gorsel/dugun-sahne-kare.jpg", "alt": "Temsili görsel: çiçek süslemeli sahne", "yerTutucu": true },
+    { "src": "/gorsel/dugun-kapak-kare.jpg", "alt": "Temsili görsel: kapalı salon genel görünüm", "yerTutucu": true }
+  ]
+}

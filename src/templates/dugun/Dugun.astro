@@ -6,7 +6,7 @@ import { telNormalize } from '../../lib/isletmeler';
 interface Props { isletme: Isletme }
 const { isletme } = Astro.props;
 const tel = telNormalize(isletme.telefon);
-const wa = telNormalize(isletme.whatsapp || isletme.telefon).replace('+', '');
+const wa = isletme.whatsapp ? telNormalize(isletme.whatsapp).replace('+', '') : '';
 const baslik = `${isletme.ad} | Lüleburgaz Düğün Salonu`;
 const aciklama = isletme.tanitim ?? `${isletme.ad} tanıtım sayfası.`;
 
@@ -94,6 +94,11 @@ const webpKucuk = (src: string) => src.replace(/\.jpe?g$/i, '-800.webp');
     <main>
       <section aria-labelledby="salonlar-baslik" class="px-5 py-10 max-w-3xl mx-auto">
         <h2 id="salonlar-baslik" class="text-2xl font-bold text-[var(--renk-ana)]">Salonlar</h2>
+        {isletme.salonlar.length === 0 && (
+          <p class="mt-4 rounded-xl border border-dashed border-stone-300 bg-white/60 px-5 py-6 text-stone-600">
+            Salon sayısı, kapasite ve açık/kapalı alan bilgisi görüşmede sizden alınıp buraya yazılacak.
+          </p>
+        )}
         <ul class="mt-5 grid gap-4 sm:grid-cols-2">
           {isletme.salonlar.map((s) => (
             <li class="rounded-xl bg-white/80 border border-stone-200 p-5">
@@ -131,9 +136,14 @@ const webpKucuk = (src: string) => src.replace(/\.jpe?g$/i, '-800.webp');
         </div>
       </section>
 
-      {isletme.paketler && isletme.paketler.length > 0 && (
+      {isletme.paketler && (
         <section aria-labelledby="paketler-baslik" class="px-5 py-10 max-w-3xl mx-auto">
           <h2 id="paketler-baslik" class="text-2xl font-bold text-[var(--renk-ana)]">Paketler</h2>
+          {isletme.paketler.length === 0 && (
+            <p class="mt-4 rounded-xl border border-dashed border-stone-300 bg-white/60 px-5 py-6 text-stone-600">
+              Paket içerikleri ve fiyat gösterilip gösterilmeyeceği görüşmede belirlenecek. İsterseniz fiyat yerine yalnızca "teklif al" düğmesi kalır.
+            </p>
+          )}
           <ul class="mt-5 grid gap-4">
             {isletme.paketler.map((p) => (
               <li class="rounded-xl bg-white/80 border border-stone-200 p-5">
