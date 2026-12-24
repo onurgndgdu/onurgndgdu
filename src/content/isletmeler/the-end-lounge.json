@@ -1,0 +1,27 @@
+{
+  "slug": "the-end-lounge",
+  "ad": "The End Lounge",
+  "sektor": "yemeicme",
+  "taslak": true,
+  "tanitim": "Lüleburgaz Barlar Sokağı'nda aile işletmesi lounge.",
+  "telefon": "0530 209 45 45",
+  "whatsapp": "",
+  "adres": "Yılmaz, Eski Kırklareli Caddesi, Barlar Sokağı No:23/A, 39750 Lüleburgaz/Kırklareli",
+  "haritaUrl": "https://www.google.com/maps?cid=17998551529609311858",
+  "renkler": { "ana": "#7C2D12", "zemin": "#FAF6F1" },
+  "rezervasyon": true,
+  "menuNotu": "Menü görüşmede sizden alınacak. Alkollü içkiler 4250 sayılı Kanun'un reklam ve tanıtım yasağı nedeniyle sitede listelenmez.",
+  "menu": [],
+  "saatler": [],
+  "kapak": {
+    "src": "/gorsel/lounge-kapak.jpg",
+    "alt": "Temsili görsel: akşam saatinde lounge iç mekânı",
+    "yerTutucu": true
+  },
+  "galeri": [
+    { "src": "/gorsel/lounge-muzik-kare.jpg", "alt": "Temsili görsel: canlı müzik köşesi", "yerTutucu": true },
+    { "src": "/gorsel/lounge-ikram-kare.jpg", "alt": "Temsili görsel: ikram tabağı ve çay", "yerTutucu": true },
+    { "src": "/gorsel/lounge-teras-kare.jpg", "alt": "Temsili görsel: teras oturma alanı", "yerTutucu": true },
+    { "src": "/gorsel/lounge-kapak-kare.jpg", "alt": "Temsili görsel: lounge oturma alanı", "yerTutucu": true }
+  ]
+}
