@@ -1,3 +1,4 @@
+export type Sektor = 'dugun' | 'yemeicme';
 export type Alan = 'kapali' | 'acik';
 
 export interface Salon {
@@ -21,20 +22,44 @@ export interface Gorsel {
   yerTutucu?: boolean;
 }
 
+/** Menü satırı. Fiyat bilinmiyorsa null bırakılır, uydurulmaz. */
+export interface MenuUrun {
+  ad: string;
+  aciklama?: string;
+  fiyat?: string | null;
+}
+
+export interface MenuKategori {
+  ad: string;
+  urunler: MenuUrun[];
+}
+
+export interface CalismaSaati {
+  gun: string;
+  saat: string;
+}
+
 export interface Isletme {
   slug: string;
   ad: string;
-  sektor: 'dugun';
+  sektor: Sektor;
   taslak: boolean;
   tanitim?: string;
   telefon: string;
   whatsapp: string;
   adres: string;
   haritaUrl: string;
-  haritaGomme?: string;
   renkler: { ana: string; zemin: string };
   kapak?: Gorsel;
-  salonlar: Salon[];
-  paketler?: Paket[];
   galeri: Gorsel[];
+
+  /** Düğün */
+  salonlar?: Salon[];
+  paketler?: Paket[];
+
+  /** Yeme içme */
+  menu?: MenuKategori[];
+  menuNotu?: string;
+  saatler?: CalismaSaati[];
+  rezervasyon?: boolean;
 }

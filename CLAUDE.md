@@ -7,7 +7,7 @@ Benimle Türkçe konuş. Kısa yaz, doğrudan çalışan kod ver.
 
 1. ☑ Haritada sitesi görünmeyen işletmeleri bul (`data/adaylar.csv`)
 2. ☐ Adayların gerçekten sitesi olmadığını tek tek doğrula
-3. ☑ Bir sektör için örnek site (şablon) yap — düğün
+3. ☑ Bir sektör için örnek site (şablon) yap — düğün, yeme içme
 4. ☐ Şablonu seçilen işletmelere uyarla, taslak olarak yayınla
 5. ☐ İşletmelerle görüş, geri bildirimi ve durumu kaydet
 6. ☐ Anlaşılan siteyi gerçek içerik ve alan adıyla yayına al
@@ -54,6 +54,20 @@ Düğün şablonunda olacaklar:
 - Tarih sorma formu: ad, telefon, tarih, kişi sayısı
 - Konum haritası, telefon ve WhatsApp düğmesi
 
+## İkinci sektör: yeme içme
+
+Gerekçe ve sıralama: `satis/sonraki-sektor.md`. 15 kaydın 14'ünde site yok, hepsi A veya B, hepsinde telefon var.
+
+Yeme içme şablonunda olanlar:
+
+- Açılış: işletme adı, tek cümle tanıtım, "Menüyü gör" ve "Hemen ara"
+- Menü: kategori ve ürün, fiyat bilinmiyorsa `null` ve "—" olarak görünür
+- Ayrı menü sayfası `/<slug>/menu/` — masa karekodu bu adrese bakar
+- Masa karekodu bölümü: karekodla fiyat listesi sunulabilir, basılı liste yükümlülüğü ayrıca sürer (Fiyat Etiketi Yönetmeliği, 11.10.2025). "Zorunlu" denmez.
+- Galeri, çalışma saatleri, rezervasyon formu (ad, telefon, tarih-saat, kişi sayısı), konum ve telefon
+
+Canva medya kimlikleri: salon `MAHeqrkIVFg`, meze `MAHeqryJ-Dk`, çorba `MAHeqi0HueY`, ızgara `MAHequUx9WI`. Tasarım: `DAHeqt_nM5U`.
+
 ## Teknik
 
 - Astro + TypeScript + Tailwind, statik çıktı
@@ -67,7 +81,8 @@ Düğün şablonunda olacaklar:
 └── src/
     ├── content/isletmeler/<slug>.json
     ├── templates/<sektor>/
-    └── pages/[slug].astro
+    ├── pages/[slug].astro
+    └── pages/[slug]/menu.astro   (yalnız yeme içme)
 ```
 
 Komutlar: `npm run dev`, `npm run build`, `npm run preview`.

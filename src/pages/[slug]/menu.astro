@@ -1,0 +1,11 @@
+---
+import Menu from '../../templates/yemeicme/Menu.astro';
+import { yemeIcmeIsletmeleri } from '../../lib/isletmeler';
+
+export function getStaticPaths() {
+  return yemeIcmeIsletmeleri.map((isletme) => ({ params: { slug: isletme.slug }, props: { isletme } }));
+}
+
+const { isletme } = Astro.props;
+---
+<Menu isletme={isletme} />

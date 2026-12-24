@@ -94,13 +94,13 @@ const webpKucuk = (src: string) => src.replace(/\.jpe?g$/i, '-800.webp');
     <main>
       <section aria-labelledby="salonlar-baslik" class="px-5 py-10 max-w-3xl mx-auto">
         <h2 id="salonlar-baslik" class="text-2xl font-bold text-[var(--renk-ana)]">Salonlar</h2>
-        {isletme.salonlar.length === 0 && (
+        {(isletme.salonlar ?? []).length === 0 && (
           <p class="mt-4 rounded-xl border border-dashed border-stone-300 bg-white/60 px-5 py-6 text-stone-600">
             Salon sayısı, kapasite ve açık/kapalı alan bilgisi görüşmede sizden alınıp buraya yazılacak.
           </p>
         )}
         <ul class="mt-5 grid gap-4 sm:grid-cols-2">
-          {isletme.salonlar.map((s) => (
+          {(isletme.salonlar ?? []).map((s) => (
             <li class="rounded-xl bg-white/80 border border-stone-200 p-5">
               <h3 class="font-semibold text-lg">{s.ad || 'Salon'}</h3>
               <p class="mt-1 text-stone-700">{salonTipi(s.alan)}</p>

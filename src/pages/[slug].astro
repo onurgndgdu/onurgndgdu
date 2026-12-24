@@ -1,5 +1,6 @@
 ---
 import Dugun from '../templates/dugun/Dugun.astro';
+import YemeIcme from '../templates/yemeicme/YemeIcme.astro';
 import { isletmeler } from '../lib/isletmeler';
 
 export function getStaticPaths() {
@@ -8,4 +9,4 @@ export function getStaticPaths() {
 
 const { isletme } = Astro.props;
 ---
-<Dugun isletme={isletme} />
+{isletme.sektor === 'yemeicme' ? <YemeIcme isletme={isletme} /> : <Dugun isletme={isletme} />}

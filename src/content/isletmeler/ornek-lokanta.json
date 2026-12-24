@@ -1,0 +1,53 @@
+{
+  "slug": "ornek-lokanta",
+  "ad": "Örnek Lokanta",
+  "sektor": "yemeicme",
+  "taslak": true,
+  "tanitim": "Lüleburgaz'da ev yemekleri ve ızgara çeşitleri için örnek lokanta tanıtım sayfası.",
+  "telefon": "(0288) 000 00 00",
+  "whatsapp": "0530 000 00 00",
+  "adres": "Örnek Mahalle, Örnek Caddesi No:1, 39750 Lüleburgaz/Kırklareli",
+  "haritaUrl": "https://www.google.com/maps?q=L%C3%BCleburgaz",
+  "renkler": { "ana": "#9A3412", "zemin": "#FBF7F2" },
+  "rezervasyon": true,
+  "menuNotu": "Örnek menüdür. Ürünler ve fiyatlar işletmeden alınacaktır.",
+  "menu": [
+    {
+      "ad": "Çorbalar (örnek)",
+      "urunler": [
+        { "ad": "Mercimek çorbası", "fiyat": null },
+        { "ad": "Ezogelin çorbası", "fiyat": null }
+      ]
+    },
+    {
+      "ad": "Ana yemekler (örnek)",
+      "urunler": [
+        { "ad": "Izgara köfte", "aciklama": "Pilav ve salata ile", "fiyat": null },
+        { "ad": "Tavuk şiş", "fiyat": null },
+        { "ad": "Günün yemeği", "aciklama": "Her gün değişir", "fiyat": null }
+      ]
+    },
+    {
+      "ad": "İçecekler (örnek)",
+      "urunler": [
+        { "ad": "Ayran", "fiyat": null },
+        { "ad": "Çay", "fiyat": null }
+      ]
+    }
+  ],
+  "saatler": [
+    { "gun": "Pazartesi - Cumartesi", "saat": "Örnek: 09:00 - 22:00" },
+    { "gun": "Pazar", "saat": "Örnek: 10:00 - 22:00" }
+  ],
+  "kapak": {
+    "src": "/gorsel/lokanta-kapak.jpg",
+    "alt": "Temsili görsel: akşam saatinde lokanta salonu",
+    "yerTutucu": true
+  },
+  "galeri": [
+    { "src": "/gorsel/lokanta-meze-kare.jpg", "alt": "Temsili görsel: meze sofrası", "yerTutucu": true },
+    { "src": "/gorsel/lokanta-corba-kare.jpg", "alt": "Temsili görsel: mercimek çorbası", "yerTutucu": true },
+    { "src": "/gorsel/lokanta-izgara-kare.jpg", "alt": "Temsili görsel: ızgara tabağı", "yerTutucu": true },
+    { "src": "/gorsel/lokanta-kapak-kare.jpg", "alt": "Temsili görsel: lokanta salonu", "yerTutucu": true }
+  ]
+}
