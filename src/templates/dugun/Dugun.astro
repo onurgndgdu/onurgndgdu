@@ -1,0 +1,190 @@
+---
+import '../../styles/global.css';
+import type { Isletme } from '../../lib/types';
+import { telNormalize } from '../../lib/isletmeler';
+
+interface Props { isletme: Isletme }
+const { isletme } = Astro.props;
+const tel = telNormalize(isletme.telefon);
+const wa = telNormalize(isletme.whatsapp || isletme.telefon).replace('+', '');
+const baslik = `${isletme.ad} | Lüleburgaz Düğün Salonu`;
+const aciklama = isletme.tanitim ?? `${isletme.ad} tanıtım sayfası.`;
+
+const yapisalVeri = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: isletme.ad,
+  description: aciklama,
+  telephone: tel || undefined,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: isletme.adres,
+    addressLocality: 'Lüleburgaz',
+    addressRegion: 'Kırklareli',
+    addressCountry: 'TR',
+  },
+  hasMap: isletme.haritaUrl || undefined,
+};
+
+const salonTipi = (alan: string) => (alan === 'acik' ? 'Açık alan' : 'Kapalı alan');
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{baslik}</title>
+    <meta name="description" content={aciklama} />
+    {isletme.taslak && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={baslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:locale" content="tr_TR" />
+    <style is:inline set:html={`:root{--renk-ana:${isletme.renkler.ana};--renk-zemin:${isletme.renkler.zemin};}`} />
+    <script type="application/ld+json" set:html={JSON.stringify(yapisalVeri)} is:inline />
+  </head>
+  <body class="bg-[var(--renk-zemin)] text-stone-900 font-sans antialiased">
+    {isletme.taslak && (
+      <div class="bg-amber-200 text-amber-950 text-center text-sm sm:text-base font-semibold px-4 py-3">
+        Taslak tasarım, resmî site değildir.
+      </div>
+    )}
+
+    <header class="px-5 pt-10 pb-12 sm:pt-16 sm:pb-20 max-w-3xl mx-auto text-center">
+      <p class="uppercase tracking-widest text-xs text-stone-600">Lüleburgaz · Kırklareli</p>
+      <h1 class="mt-3 text-3xl sm:text-5xl font-bold text-[var(--renk-ana)] text-balance">{isletme.ad}</h1>
+      {isletme.tanitim && <p class="mt-4 text-base sm:text-lg text-stone-700 text-pretty">{isletme.tanitim}</p>}
+      <a
+        href="#tarih-sor"
+        class="mt-7 inline-block rounded-full bg-[var(--renk-ana)] px-7 py-3 text-white font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900"
+      >
+        Tarih sor
+      </a>
+    </header>
+
+    <main>
+      <section aria-labelledby="salonlar-baslik" class="px-5 py-10 max-w-3xl mx-auto">
+        <h2 id="salonlar-baslik" class="text-2xl font-bold text-[var(--renk-ana)]">Salonlar</h2>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+          {isletme.salonlar.map((s) => (
+            <li class="rounded-xl bg-white/80 border border-stone-200 p-5">
+              <h3 class="font-semibold text-lg">{s.ad || 'Salon'}</h3>
+              <p class="mt-1 text-stone-700">{salonTipi(s.alan)}</p>
+              <p class="mt-1 text-stone-700">
+                {s.kapasite ? `${s.kapasite} kişi` : 'Kapasite bilgisi alınmadı'}
+              </p>
+              {s.not && <p class="mt-2 text-sm text-stone-500">{s.not}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="galeri-baslik" class="px-5 py-10 max-w-3xl mx-auto">
+        <h2 id="galeri-baslik" class="text-2xl font-bold text-[var(--renk-ana)]">Galeri</h2>
+        {isletme.galeri.some((g) => g.yerTutucu) && (
+          <p class="mt-2 text-sm text-stone-600">Görseller yer tutucudur, işletme onayıyla değiştirilecektir.</p>
+        )}
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          {isletme.galeri.map((g) => (
+            <img
+              src={g.src}
+              alt={g.alt}
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto rounded-xl border border-stone-200 bg-stone-100"
+            />
+          ))}
+        </div>
+      </section>
+
+      {isletme.paketler && isletme.paketler.length > 0 && (
+        <section aria-labelledby="paketler-baslik" class="px-5 py-10 max-w-3xl mx-auto">
+          <h2 id="paketler-baslik" class="text-2xl font-bold text-[var(--renk-ana)]">Paketler</h2>
+          <ul class="mt-5 grid gap-4">
+            {isletme.paketler.map((p) => (
+              <li class="rounded-xl bg-white/80 border border-stone-200 p-5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-semibold text-lg">{p.ad}</h3>
+                  {p.ornek && <span class="text-xs rounded-full bg-stone-200 px-2 py-1 text-stone-700">örnek</span>}
+                </div>
+                {p.aciklama && <p class="mt-1 text-stone-700">{p.aciklama}</p>}
+                <ul class="mt-3 list-disc list-inside text-stone-700">
+                  {p.kapsam.map((k) => <li>{k}</li>)}
+                </ul>
+                <p class="mt-3 font-medium">{p.fiyat ? p.fiyat : 'Fiyat için teklif alın'}</p>
+                <a href="#tarih-sor" class="mt-3 inline-block underline text-[var(--renk-ana)] font-semibold">Teklif al</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="form-baslik" id="tarih-sor" class="px-5 py-10 max-w-3xl mx-auto">
+        <h2 id="form-baslik" class="text-2xl font-bold text-[var(--renk-ana)]">Tarih sor</h2>
+        {isletme.taslak && (
+          <p class="mt-2 rounded-lg bg-amber-100 text-amber-950 px-4 py-3 text-sm">
+            Bu taslakta form gönderimi kapalıdır; hiçbir veri kaydedilmez.
+          </p>
+        )}
+        <form class="mt-5 grid gap-4" aria-describedby={isletme.taslak ? 'form-uyari' : undefined}>
+          <div class="grid gap-1">
+            <label for="ad" class="font-medium">Ad soyad</label>
+            <input id="ad" name="ad" type="text" autocomplete="name" disabled={isletme.taslak}
+              class="rounded-lg border border-stone-300 bg-white px-3 py-2 disabled:bg-stone-100" />
+          </div>
+          <div class="grid gap-1">
+            <label for="telefon" class="font-medium">Telefon</label>
+            <input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" disabled={isletme.taslak}
+              class="rounded-lg border border-stone-300 bg-white px-3 py-2 disabled:bg-stone-100" />
+          </div>
+          <div class="grid gap-1">
+            <label for="tarih" class="font-medium">Tarih</label>
+            <input id="tarih" name="tarih" type="date" disabled={isletme.taslak}
+              class="rounded-lg border border-stone-300 bg-white px-3 py-2 disabled:bg-stone-100" />
+          </div>
+          <div class="grid gap-1">
+            <label for="kisi" class="font-medium">Kişi sayısı</label>
+            <input id="kisi" name="kisi" type="number" min="1" inputmode="numeric" disabled={isletme.taslak}
+              class="rounded-lg border border-stone-300 bg-white px-3 py-2 disabled:bg-stone-100" />
+          </div>
+          <button type="submit" disabled={isletme.taslak}
+            class="rounded-full bg-[var(--renk-ana)] px-7 py-3 text-white font-semibold disabled:bg-stone-400">
+            Gönder
+          </button>
+          {isletme.taslak && <p id="form-uyari" class="text-sm text-stone-600">Taslakta gönderim kapalıdır.</p>}
+        </form>
+      </section>
+
+      <section aria-labelledby="iletisim-baslik" class="px-5 py-10 max-w-3xl mx-auto">
+        <h2 id="iletisim-baslik" class="text-2xl font-bold text-[var(--renk-ana)]">İletişim ve konum</h2>
+        <address class="mt-3 not-italic text-stone-700">{isletme.adres}</address>
+        <div class="mt-5 flex flex-wrap gap-3">
+          {tel && (
+            <a href={`tel:${tel}`} class="rounded-full bg-[var(--renk-ana)] px-6 py-3 text-white font-semibold">
+              Telefon: {isletme.telefon}
+            </a>
+          )}
+          {wa && (
+            <a href={`https://wa.me/${wa}`} rel="noopener" class="rounded-full bg-green-700 px-6 py-3 text-white font-semibold">
+              WhatsApp
+            </a>
+          )}
+        </div>
+        {isletme.haritaUrl && (
+          <p class="mt-5">
+            <a href={isletme.haritaUrl} rel="noopener" class="underline text-[var(--renk-ana)] font-semibold">
+              Haritada aç
+            </a>
+          </p>
+        )}
+      </section>
+    </main>
+
+    <footer class="px-5 py-10 text-center text-sm text-stone-600">
+      {isletme.taslak
+        ? 'Taslak tasarım, resmî site değildir. Görseller ve metinler örnektir.'
+        : `© ${new Date().getFullYear()} ${isletme.ad}`}
+    </footer>
+  </body>
+</html>

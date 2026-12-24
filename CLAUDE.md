@@ -1,0 +1,104 @@
+# Lüleburgaz Web Siteleri
+
+Lüleburgaz'da web sitesi olmayan işletmelere site tasarlayıp satma projesi.
+Benimle Türkçe konuş. Kısa yaz, doğrudan çalışan kod ver.
+
+## Plan
+
+1. ☑ Haritada sitesi görünmeyen işletmeleri bul (`data/adaylar.csv`)
+2. ☐ Adayların gerçekten sitesi olmadığını tek tek doğrula
+3. ☑ Bir sektör için örnek site (şablon) yap — düğün
+4. ☐ Şablonu seçilen işletmelere uyarla, taslak olarak yayınla
+5. ☐ İşletmelerle görüş, geri bildirimi ve durumu kaydet
+6. ☐ Anlaşılan siteyi gerçek içerik ve alan adıyla yayına al
+
+## Veri
+
+`data/adaylar.csv`: 134 işletme, UTF-8, virgülle ayrılmış. 24.12.2026 tarihli Google Haritalar kayıtları.
+
+| Sütun | Anlamı |
+| --- | --- |
+| Öncelik | A: en az 100 yorum, en az 4,3 puan, telefon var, şube değil. B: en az 30 yorum, en az 3,8 puan, telefon var. C: diğerleri |
+| Durum | Aranmadı, Görüşüldü, Teklif verildi, Kazanıldı, İstemiyor, Sitesi varmış |
+| Web | Site yok (109), Sadece Instagram (17), Sadece ilan sitesi (8) |
+| Not | Şube/bayi ihtimali, yinelenen telefon gibi uyarılar |
+| Harita | Google Haritalar bağlantısı |
+| Mevcut sayfa | Varsa Instagram veya ilan sayfası |
+
+Dağılım: A 17, B 42, C 75.
+
+Sınırlar:
+
+- "Site yok", harita kaydında bağlantı olmadığı anlamına gelir. Kesin bilgi değildir.
+- 10 sektörün yalnızca ilk 20 sonucu tarandı. Liste ilçenin tamamı değildir.
+- Sektörler: diş, düğün, emlak, fotoğraf, güzellik, mobilya, oto servis, yeme içme, spor, veteriner.
+
+## İlk sektör: düğün (onaylandı)
+
+Taranan 18 düğün kaydının 15'inde harita üzerinde site yok.
+
+| İşletme | Puan | Yorum | Öncelik |
+| --- | --- | --- | --- |
+| Carmen Wedding House | 4,3 | 571 | A |
+| Love Garden Kır Bahçesi | 3,9 | 470 | B |
+| Olcay Düğün Salonları Cadde | 4,0 | 414 | B |
+| Şölen Düğün Salonu | 3,9 | 143 | B |
+| Bella Garden Wedding House | 4,1 | 118 | B |
+
+Düğün şablonunda olacaklar:
+
+- Açılış: salon adı, tek cümle tanıtım, "Tarih sor" düğmesi
+- Salonlar: kapasite, açık/kapalı alan
+- Galeri
+- Paketler (fiyat yerine "teklif al" seçeneği de olsun)
+- Tarih sorma formu: ad, telefon, tarih, kişi sayısı
+- Konum haritası, telefon ve WhatsApp düğmesi
+
+## Teknik
+
+- Astro + TypeScript + Tailwind, statik çıktı
+- Sektör başına bir şablon, işletme başına bir JSON dosyası
+- Şablonda işletmeye özel sabit metin olmasın, hepsi JSON'dan gelsin
+
+```
+.
+├── CLAUDE.md
+├── data/adaylar.csv
+└── src/
+    ├── content/isletmeler/<slug>.json
+    ├── templates/<sektor>/
+    └── pages/[slug].astro
+```
+
+Komutlar: `npm run dev`, `npm run build`, `npm run preview`.
+
+Her site için kabul ölçütleri:
+
+- Önce mobil: 360 px genişlikte yatay kaydırma yok
+- Lighthouse mobil: performans ve erişilebilirlik en az 90
+- Telefon `tel:`, WhatsApp `wa.me` bağlantısıyla açılıyor
+- `lang="tr"`, başlık, açıklama ve `LocalBusiness` yapısal verisi var
+- Türkçe karakterler (ğ, ş, ı, İ) seçilen yazı tipinde düzgün görünüyor
+
+## Kurallar
+
+- İşletme onay verene kadar logo, fotoğraf ve yorumlarını kullanma. Yer tutucu veya lisanslı stok görsel koy.
+- Taslakta görünür biçimde "Taslak tasarım, resmî site değildir" yazsın ve `noindex` olsun.
+- Taslaktaki form gerçek müşteri verisi toplamasın; gönderim kapalı olsun.
+- Bilinmeyen kapasite, fiyat veya hizmeti uydurma. Boş bırak ya da "örnek" diye işaretle.
+- Sahte yorum veya referans yazma.
+- İşletmelere benim onayım olmadan mesaj gönderme, form doldurma, alan adı alma.
+- Yayındaki formlar için KVKK aydınlatma metni gerekir. Metni hukukçu kontrol etsin.
+- Diş ve sağlık işletmelerinde tanıtım kurallarını siteyi yapmadan önce araştır.
+
+## İletişim
+
+- İlk tercih yüz yüze ziyaret, telefonda taslağı göstererek.
+- Toplu SMS veya e-posta yok. Esnaf ve tacire ön onay gerekmez, ama göndermeden önce adres İYS'ye kaydedilip ret durumu kontrol edilmeli. Kaynak: Ticari Elektronik İletiler Yönetmeliği, madde 6.
+- Her görüşmeden sonra `Durum` sütununu güncelle.
+
+## Karar bekleyenler
+
+- Fiyat: kurulum ücreti ve yıllık bakım
+- Alan adı ve barındırma kimin üzerine olacak
+- Faturalama yöntemi

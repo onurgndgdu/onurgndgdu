@@ -1,0 +1,11 @@
+---
+import Dugun from '../templates/dugun/Dugun.astro';
+import { isletmeler } from '../lib/isletmeler';
+
+export function getStaticPaths() {
+  return isletmeler.map((isletme) => ({ params: { slug: isletme.slug }, props: { isletme } }));
+}
+
+const { isletme } = Astro.props;
+---
+<Dugun isletme={isletme} />

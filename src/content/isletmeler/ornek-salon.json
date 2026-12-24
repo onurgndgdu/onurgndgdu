@@ -1,0 +1,31 @@
+{
+  "slug": "ornek-salon",
+  "ad": "Örnek Düğün Salonu",
+  "sektor": "dugun",
+  "taslak": true,
+  "tanitim": "Lüleburgaz'da açık ve kapalı alanıyla nişan, kına ve düğün organizasyonları için örnek salon tanıtım sayfası.",
+  "telefon": "(0288) 000 00 00",
+  "whatsapp": "(0288) 000 00 00",
+  "adres": "Örnek Mahalle, Örnek Caddesi No:1, 39750 Lüleburgaz/Kırklareli",
+  "haritaUrl": "https://www.google.com/maps?q=L%C3%BCleburgaz",
+  "renkler": { "ana": "#7A4B3A", "zemin": "#FBF7F2" },
+  "salonlar": [
+    { "ad": "Kapalı Salon (örnek)", "kapasite": 400, "alan": "kapali", "not": "Örnek veridir" },
+    { "ad": "Bahçe (örnek)", "kapasite": 600, "alan": "acik", "not": "Örnek veridir" }
+  ],
+  "paketler": [
+    {
+      "ad": "Örnek Paket",
+      "aciklama": "İçerik işletmeyle görüşüldükten sonra doldurulacaktır.",
+      "kapsam": ["Salon kullanımı", "Masa ve sandalye düzeni", "Ses sistemi"],
+      "fiyat": null,
+      "ornek": true
+    }
+  ],
+  "galeri": [
+    { "src": "/yer-tutucu/salon-1.svg", "alt": "Yer tutucu görsel: kapalı salon düzeni", "yerTutucu": true },
+    { "src": "/yer-tutucu/salon-2.svg", "alt": "Yer tutucu görsel: bahçe düzeni", "yerTutucu": true },
+    { "src": "/yer-tutucu/salon-3.svg", "alt": "Yer tutucu görsel: masa süslemesi", "yerTutucu": true },
+    { "src": "/yer-tutucu/salon-4.svg", "alt": "Yer tutucu görsel: sahne alanı", "yerTutucu": true }
+  ]
+}

@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }

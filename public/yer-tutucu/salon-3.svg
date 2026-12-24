@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Yer tutucu görsel">
+  <rect width="800" height="600" fill="#EFE6DC"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#C8B4A0" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="400" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" fill="#7A4B3A">Yer tutucu görsel 3</text>
+  <text x="400" y="348" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#9A7B66">İşletme onayıyla değiştirilecek</text>
+</svg>
